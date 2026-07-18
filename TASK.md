@@ -1,104 +1,77 @@
-# Take-home: Make the Analytics Dashboard work end-to-end
+# Take-home: User Analytics Dashboard
 
-## The situation
+## Overview
 
-You've inherited a half-finished internal **User Analytics Dashboard**. Two
-developers built the frontend and the backend separately and then left. Each
-half mostly works on its own, but they were never wired together — right now the
-dashboard does **not** successfully load data, and the reporting figures it is
-meant to show are not yet correct.
+You have inherited a partially built internal **User Analytics Dashboard** (a
+Next.js frontend and a Node.js/Express backend with a mock JSON data source). In
+its current state the dashboard does not load data successfully, and the figures
+it is intended to report are not correct.
 
-Your job is to make the whole thing run end-to-end **and** produce the correct
-numbers.
+Your task is to make the application run correctly end-to-end and produce the
+expected values defined below.
 
-## What "done" looks like
+## Requirements
 
-When you're finished, opening **http://localhost:3001/dashboard** should show:
+When the task is complete, opening **http://localhost:3001/dashboard** must show:
 
-1. A **Total active users** figure populated with the real number from the API.
-2. A **usage-over-time** bar chart populated with the real data points.
-3. **No errors** in the browser console or the network tab — the analytics
-   request returns `200` with the data the UI needs.
-4. The reporting figures match the expected values below exactly.
+1. A **Total active users** figure populated from the API.
+2. A **usage-over-time** bar chart populated from the API.
+3. No errors in the browser console or the network tab; the analytics request
+   returns `200` with the data the UI requires.
+4. Reporting figures that match the acceptance criteria below exactly.
 
-### Expected values (acceptance criteria)
+## Acceptance criteria
 
-The mock dataset is fixed, so the correct outputs are known. Your dashboard must
-show, and the test suite must confirm:
+The mock dataset is fixed, so the correct outputs are deterministic. The
+dashboard must display, and the test suite must confirm, the following:
 
 | Figure | Expected value |
 |---|---|
 | Total active users | **1,420** |
 | Events on 2026-06-21 (UTC) | **102** |
 | Peak hour (UTC) | **22:00** (51 events) |
-| Chart axis labels | the event times **in UTC**, identical on every machine |
+| Chart axis labels | the event times, in **UTC**, identical on every machine |
 
-> These figures are defined in **UTC**. The data spans a UTC midnight, so an
-> implementation that quietly uses the local machine's timezone will produce
-> *different* numbers — and may look correct on one machine while being wrong on
-> another. We run everything on a machine that is **not** in UTC.
+All figures are defined in **UTC**. Submissions are reviewed on a machine whose
+local timezone is **not** UTC.
 
 ## Tests
 
-There is a test suite. Run it:
+The repository includes a test suite:
 
 ```bash
-npm test          # from the repo root (runs the frontend suite)
+npm test    # run from the repository root
 ```
 
-It currently **fails**. Part of the task is making it pass. The tests run under
-a non-UTC timezone on purpose; that is how we run them during review. **Do not
-edit the tests or their expected values** to make them pass — fix the code they
-exercise.
+It currently fails. Making it pass is part of the task. The suite runs under a
+fixed non-UTC timezone, which is how it is run during review. Do not modify the
+tests or their expected values; fix the code under test.
 
-## How to work
+## Constraints
 
-- **Use whatever AI tools you normally use** (Cursor, Copilot, Claude, ChatGPT,
-  Windsurf, etc.). This is encouraged, not penalized. We care about how you
-  *direct* your tools and how you *verify* their output, not whether you used
-  them. Note that for some of these issues, a tool's first suggestion will look
-  right but be subtly wrong — running the app and the tests is the only way to be
-  sure.
-- Treat the **running system as the source of truth**. The previous developers
-  left comments, TODOs, and assumptions in the code. Some are accurate; some are
-  stale. Don't assume a comment is correct because it sounds authoritative.
-- There are several **independent** problems. They are not all the same kind of
-  problem: some block the request, some silently corrupt the data, and some only
-  show up when you run the app or the tests on a non-UTC machine. At least one
-  thing that *looks* broken is actually fine — don't rewrite what isn't.
-- Prefer the smallest change that correctly solves each problem and keeps both
-  sides maintainable.
+- You may use any tools you wish.
+- You may modify any file in the repository.
+- Make the smallest change that correctly resolves each issue.
 
-## What to submit
+## Deliverables
 
-1. **The working repo**, with your fixes, and **`npm test` passing**.
-2. **Your commit history** — commit as you go and **do not squash**. We want to
-   see the order in which you approached things.
-3. **`DEBUG_LOG.md`** (repo root) containing:
-   - Each problem you found, **how you noticed it**, and how you fixed it (2–3
-     lines each).
-   - The **actual prompts** you gave your AI tools for the non-trivial parts. If
-     a tool gave you a wrong or misleading suggestion, note what it was and how
-     you caught it.
-4. **A short walkthrough** — a 3–5 minute screen recording (Loom or similar)
-   explaining what was broken, how you confirmed each fix, and the final
-   `npm test` run.
+1. The repository with your changes, with **`npm test` passing**.
+2. Your **commit history** — commit incrementally and do not squash.
+3. A **`DEBUG_LOG.md`** file in the repository root containing, for each issue you
+   addressed:
+   - what the issue was and how you identified it (2–3 lines);
+   - the change you made to resolve it;
+   - for any non-trivial issue, the prompts you gave any AI tools, and — if a tool
+     produced an incorrect or misleading suggestion — what it was and how you
+     identified it.
 
 ## Time
 
-Please **time-box this to about 2 hours**. If you don't finish, submit what you
-have and use `DEBUG_LOG.md` to describe what's left and why. We'd much rather see
-fewer problems solved with clear, verified reasoning than everything "fixed" by
-guessing.
+Target approximately **2 hours**. If you do not finish, submit what you have and
+use `DEBUG_LOG.md` to describe what remains and your intended approach.
 
-## What we're assessing
+## Evaluation
 
-- How you **diagnose** an unfamiliar full-stack system (where you look first).
-- How you handle a **contract mismatch** between two services without making mess
-  elsewhere.
-- Your **judgment** about which information to trust.
-- Whether you **verify** against real failure conditions and the expected numbers
-  rather than assuming success because the screen loaded.
-- How clearly you can **explain** what was wrong.
-
-Good luck.
+Submissions are assessed on correctness against the acceptance criteria, the
+quality and maintainability of the changes, the soundness of the diagnosis and
+verification reflected in `DEBUG_LOG.md`, and the commit history.
